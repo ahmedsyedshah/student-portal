@@ -30,7 +30,7 @@ const TeacherRegister = () => {
     }
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/teacher-register', {
+      const res = await axios.post('https://student-portal-production-71e7.up.railway.app/api/auth/teacher-register', {
         name,
         email,
         password,

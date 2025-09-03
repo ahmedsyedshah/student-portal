@@ -41,11 +41,11 @@ const TeacherDashboard = () => {
         };
 
         // Get teacher's students
-        const studentsRes = await axios.get('http://localhost:5000/api/teacher/students', config);
+        const studentsRes = await axios.get('https://student-portal-production-71e7.up.railway.app/api/teacher/students', config);
         setStudents(studentsRes.data);
 
         // Get teacher info
-        const userRes = await axios.get('http://localhost:5000/api/auth/user', config);
+        const userRes = await axios.get('https://student-portal-production-71e7.up.railway.app/api/auth/user', config);
         setUser(userRes.data);
       } catch (err) {
         setError(err.response?.data?.message || 'Error fetching data');

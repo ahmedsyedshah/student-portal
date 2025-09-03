@@ -19,7 +19,7 @@ const VerifyEmail = () => {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/verify-email', {
+      const res = await axios.post('https://student-portal-production-71e7.up.railway.app/api/auth/verify-email', {
         code: verificationCode // Sending 6-digit code
       });
 
@@ -36,7 +36,7 @@ const VerifyEmail = () => {
 
   const resendVerification = async () => {
     try {
-      await axios.post('http://localhost:5000/api/auth/resend-verification', {
+      await axios.post('https://student-portal-production-71e7.up.railway.app/api/auth/resend-verification', {
         email
       });
       setSuccess('Verification email sent successfully!');

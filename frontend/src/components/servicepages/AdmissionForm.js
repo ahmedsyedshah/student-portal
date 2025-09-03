@@ -166,7 +166,7 @@ const handleInputChange = (section, field, value, subSection = null) => {
         }
       };
 
-      await axios.post('http://localhost:5000/api/admission/submit', submissionData, config);
+      await axios.post('https://student-portal-production-71e7.up.railway.app/api/admission/submit', submissionData, config);
       setSuccess('Admission form submitted successfully! Waiting for admin approval.');
       setTimeout(() => navigate('/waiting-approval'), 1000);
     } catch (err) {

@@ -17,7 +17,7 @@ const AdminLogin = () => {
   const onSubmit = async e => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/admin-login', {
+      const res = await axios.post('https://student-portal-production-71e7.up.railway.app/api/auth/admin-login', {
         email,
         password
       });

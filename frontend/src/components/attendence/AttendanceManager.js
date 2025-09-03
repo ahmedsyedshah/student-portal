@@ -25,7 +25,7 @@ const fetchAttendanceData = async () => {
       }
     };
 
-    const res = await axios.get(`http://localhost:5000/api/attendance/date/${selectedDate}`, config);
+    const res = await axios.get(`https://student-portal-production-71e7.up.railway.app/api/attendance/date/${selectedDate}`, config);
     
     if (res.data && res.data.length > 0) {
       // Handle both populated and unpopulated records
@@ -64,7 +64,7 @@ const fetchAttendanceData = async () => {
         }
       };
 
-      const res = await axios.get('http://localhost:5000/api/attendance/dates', config);
+      const res = await axios.get('https://student-portal-production-71e7.up.railway.app/api/attendance/dates', config);
       setAvailableDates(res.data);
     } catch (err) {
       console.error('Error fetching available dates:', err);
@@ -100,7 +100,7 @@ const handleSubmit = async () => {
       }))
     };
 
-    const res = await axios.post('http://localhost:5000/api/attendance/submit', payload, config);
+    const res = await axios.post('https://student-portal-production-71e7.up.railway.app/api/attendance/submit', payload, config);
     
     setMessage('Attendance submitted successfully!');
     setIsEditing(true); // Switch to edit mode after submission

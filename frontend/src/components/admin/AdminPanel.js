@@ -43,8 +43,8 @@ const AdminPanel = () => {
 
         // Fetch both students and teachers
         const [usersRes, teachersRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/admin/users', config),
-          axios.get('http://localhost:5000/api/admin/teachers', config)
+          axios.get('https://student-portal-production-71e7.up.railway.app/api/admin/users', config),
+          axios.get('https://student-portal-production-71e7.up.railway.app/api/admin/teachers', config)
         ]);
 
         setUsers(usersRes.data);
@@ -80,7 +80,7 @@ const AdminPanel = () => {
         }
       };
 
-      const res = await axios.get(`http://localhost:5000/api/admission/${userId}`, config);
+      const res = await axios.get(`https://student-portal-production-71e7.up.railway.app/api/admission/${userId}`, config);
       setSelectedUser({ id: userId, formData: res.data });
       setShowModal(true);
     } catch (err) {
@@ -98,7 +98,7 @@ const AdminPanel = () => {
       };
 
       const res = await axios.put(
-        `http://localhost:5000/api/admin/approve/${userId}`,
+        `https://student-portal-production-71e7.up.railway.app/api/admin/approve/${userId}`,
         {},
         config
       );
@@ -122,7 +122,7 @@ const AdminPanel = () => {
       };
 
       const res = await axios.put(
-        `http://localhost:5000/api/admin/approve-teacher/${teacherId}`,
+        `https://student-portal-production-71e7.up.railway.app/api/admin/approve-teacher/${teacherId}`,
         {},
         config
       );
@@ -180,7 +180,7 @@ const AdminPanel = () => {
       <div style={{ marginBottom: '10px' }}>
         <strong>{label}: </strong>
         <a 
-          href={`http://localhost:5000/${filePath}`} 
+          href={`https://student-portal-production-71e7.up.railway.app/${filePath}`} 
           target="_blank" 
           rel="noopener noreferrer"
           style={{ 
@@ -207,7 +207,7 @@ const AdminPanel = () => {
           return (
             <div key={index} style={{ marginLeft: '20px', marginTop: '5px' }}>
               <a 
-                href={`http://localhost:5000/${filePath}`} 
+                href={`https://student-portal-production-71e7.up.railway.app/${filePath}`} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 style={{ color: '#007bff', textDecoration: 'underline' }}

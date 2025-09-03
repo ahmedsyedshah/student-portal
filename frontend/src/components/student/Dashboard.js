@@ -37,7 +37,7 @@ const Dashboard = () => {
           }
         };
 
-        const res = await axios.get('http://localhost:5000/api/auth/user', config);
+        const res = await axios.get('https://student-portal-production-71e7.up.railway.app/api/auth/user', config);
         setUser(res.data);
         
         // Redirect to admission form if not submitted
@@ -53,7 +53,7 @@ const Dashboard = () => {
         }
 
         // Fetch attendance data
-        const attendanceRes = await axios.get('http://localhost:5000/api/attendance/student/summary', config);
+        const attendanceRes = await axios.get('https://student-portal-production-71e7.up.railway.app/api/attendance/student/summary', config);
         setAttendanceData(attendanceRes.data);
       } catch (err) {
         localStorage.removeItem('token');
